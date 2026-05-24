@@ -1,0 +1,87 @@
+{
+  "theme_and_archetype": {
+    "domain": "Manufacturing / Payroll SaaS",
+    "theme": "dark",
+    "archetype": "4 (Swiss & High-Contrast) variant: Industrial Precision",
+    "description": "Professional, clean, robust industrial design. Heavily focused on data clarity for payroll with deep industrial blues, slate greys, and stark whites for maximum legibility."
+  },
+  "typography": {
+    "anti_default_rule": true,
+    "heading_font": "Chivo",
+    "body_font": "IBM Plex Sans",
+    "import_url": "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "labels_overlines": "text-xs tracking-[0.2em] uppercase font-semibold text-slate-400"
+    }
+  },
+  "color_palette": {
+    "light": {
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "border": "#E2E8F0",
+      "text": "#0F172A",
+      "text_muted": "#64748B",
+      "primary": "#0B192C",
+      "primary_hover": "#1e3a8a",
+      "primary_foreground": "#FFFFFF",
+      "danger": "#EF4444"
+    },
+    "dark": {
+      "background": "#020617",
+      "surface": "#0F172A",
+      "border": "#1E293B",
+      "text": "#F8FAFC",
+      "text_muted": "#94A3B8",
+      "primary": "#2563EB",
+      "primary_hover": "#3B82F6",
+      "primary_foreground": "#FFFFFF",
+      "danger": "#F87171"
+    }
+  },
+  "spacing_and_layout": {
+    "generous_spacing": true,
+    "dashboard_grid": "MODE B: THE CONTROL ROOM GRID. grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6. Every pixel must be utilized with h-full.",
+    "marketing_grid": "MODE A: THE TETRIS GRID. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 with gap-8 to gap-12. Deep asymmetry.",
+    "cards": "Flat solid surfaces. 1px subtle borders (border-border). No glassmorphism on dashboard widgets for maximum data readability. Soft ambient shadow only on hover.",
+    "sidebar": "Fixed, collapsable on mobile. Darker background than main content area to establish hierarchy.",
+    "optical_alignment": "Left-align tables and forms. Align numbers to the right in data tables for easy decimal reading."
+  },
+  "components": {
+    "ui_library": "shadcn/ui",
+    "charts": "recharts or shadcn charts for dashboard statistics (Total Advance, Total OT, etc.)",
+    "forms": "Use pure Shadcn form components customized with square or slightly rounded edges (rounded-md max) to maintain the industrial rigidity.",
+    "salary_slip": "Must look like a professional printed document. Use a white background container even in dark mode for the specific 'preview/print' area, ensuring black text and clear tables for print fidelity. A3/A4 aspect ratio layout.",
+    "tables": "Dense. border-b for rows, minimal horizontal padding for maximum data density.",
+    "icons": "lucide-react"
+  },
+  "media_and_icons": {
+    "icon_library": "lucide-react",
+    "images": {
+      "company_logo": "https://static.prod-images.emergentagent.com/jobs/43f81d00-4ef1-45a0-ade2-b3e15d4f746e/images/c8bc9d354e4b30c56f38d9321704ca6286ff55a6bc1af3ea5bf06a49eac41959.png",
+      "hero_background": "https://static.prod-images.emergentagent.com/jobs/43f81d00-4ef1-45a0-ade2-b3e15d4f746e/images/b2308e69e3ac3716546784d79a4a76728b4eacd115d748fe9e16f901740cebd9.png",
+      "factory_interior": "https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwyfHxtZXRhbCUyMGZhYnJpY2F0aW9uJTIwZmFjdG9yeXxlbnwwfHx8fDE3Nzk2MzM3Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "welder": "https://images.unsplash.com/photo-1730584476141-232435a40c32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHx3ZWxkZXIlMjBtYW51ZmFjdHVyaW5nfGVufDB8fHx8MTc3OTYzMzcyN3ww&ixlib=rb-4.1.0&q=85",
+      "laser_cutter": "https://images.pexels.com/photos/29988965/pexels-photo-29988965.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "animations": {
+    "transitions": "Subtle, fast. Use transition-all duration-200 ease-in-out for buttons.",
+    "staggered_lists": "Framer motion for dashboard cards and table rows to slide up gently on mount.",
+    "hover_states": "Buttons must have distinct hover states with contrast. Dashboard cards slightly lift (-translate-y-1) and increase border opacity."
+  },
+  "testing": {
+    "data_test_attributes": "All interactive and key informational elements MUST include a data-testid attribute. Use kebab-case, role-based. e.g., 'submit-salary-button', 'employee-table-row', 'nav-dashboard'."
+  },
+  "instructions_to_main_agent": {
+    "file_structure": "Use .js and .jsx files. Ensure all Shadcn components are fully integrated into the existing layout.",
+    "landing_page": "High impact, uses the generated hero background with a dark overlay (bg-slate-950/60). CTA directs to Dashboard.",
+    "dashboard_layout": "Sidebar navigation with standard routing. Dark mode toggle is mandatory.",
+    "salary_slip_generation": "Ensure the layout is print-ready (window.print()). Provide Excel/PDF export buttons using appropriate libraries (e.g., html2pdf.js or react-to-print).",
+    "theme_setup": "Update tailwind.config.js to include font families Chivo and IBM Plex Sans, and establish the custom colors."
+  }
+}
