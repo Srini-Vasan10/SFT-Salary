@@ -1,0 +1,35 @@
+{
+  "summary": "Full backend + frontend smoke test of Srinivasan Fab Tech Payroll. 12/12 backend pytest cases pass (root, company GET/PUT persistence, employee CRUD with 400 on duplicate, canonical salary slip example yielding net_salary=28792.0 and the exact Indian-words string, salary-slip filters, dashboard stats aggregate, number-to-words util for 0/28792/1L/1Cr). Frontend: landing renders with company name + sample slip showing Rs.28,792; navigation to Dashboard, Employees, Generate Slip, Slip History, Reports, Company Data all work; all required data-testid selectors are present (select-employee, input-working-days/ot-hours/advance, save-slip-btn, download-pdf-btn, print-btn, wa-share-btn, email-share-btn, slip-search, export-slips-excel, reports-month-filter, reports-tabs, company-name=Srinivasan Fab Tech, save-company-btn). Add Employee dialog opens with 11 inputs. No JS page errors observed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Dashboard", "issue": "Stat tiles data-testid (stat-employees/stat-salary/stat-ot/stat-advance/stat-food) returned count=0 immediately after navigation to /app/dashboard. May be a timing/lazy-render issue, OR the testids are not actually rendered on Dashboard.jsx. Please verify the testids are emitted on initial render (before stats API resolves) so automated tests can locate them.", "selector": "[data-testid='stat-employees']", "priority": "MEDIUM"},
+      {"component": "Header dark mode toggle", "issue": "Clicking the dark-mode toggle did NOT add/remove the 'dark' class on <html>. After click, document.documentElement.classList.contains('dark') = false. Theme toggle may not be wired to the html element / Tailwind dark variant. Verify provider and html class application.", "selector": "[data-testid='dark-mode-toggle']", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Add Employee dialog (and other dialogs)", "issues": ["A11y warning: Missing `Description` or `aria-describedby` for DialogContent. Add DialogDescription or aria-describedby for screen readers."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix dark-mode toggle: ensure clicking the header theme button toggles 'dark' class on documentElement (verify ThemeProvider wiring).",
+    "Ensure Dashboard stat tiles render their data-testid attributes from initial render (not gated behind data load) so tests can detect them; or extend test waits.",
+    "Add DialogDescription / aria-describedby on dialogs to silence a11y warnings."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses deprecated FastAPI @app.on_event('startup'/'shutdown'); migrate to lifespan handlers (FastAPI >=0.93).",
+    "POST /api/employees returns Employee but no explicit 201 status code; consider status_code=201 per REST conventions.",
+    "/api/dashboard/stats trend pipeline does not filter by month query param; if month is passed only the totals are filtered, trend still scans all docs (acceptable but worth noting).",
+    "Salary slip computations are not idempotent per (employee_id, month) - duplicate slips for the same month can be created. Consider uniqueness check or upsert.",
+    "Frontend dark mode wiring appears broken (see frontend_issues). Verify dark class on <html>."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "~90% (2 minor UI issues)"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "Created TEST_E001 employee fixture (auto-cleaned by pytest teardown). Canonical salary slip is also created and deleted within the test.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend is fully working including the canonical 30d*1000 + 12*166 - 2000 - 40*30 = 28792 example and Indian number-to-words. UI selectors exist. Two real UI issues to retest after fix: (1) dark-mode toggle effect on html.dark class, (2) Dashboard stat-* testids visibility on first render. PDF/Excel are client-side; buttons render and were not exercised end-to-end (kept light per instructions).",
+  "rca_of_the_issue": "Dark mode: toggle button clicked but html element never received 'dark' class -> theme provider probably toggles state but does not call document.documentElement.classList.add('dark'). Dashboard stats testids: most likely the testid attributes are rendered only after the GET /api/dashboard/stats promise resolves (conditional rendering), so a fast probe finds count=0. Recommend rendering the stat cards/skeletons with data-testid even during loading."
+}
